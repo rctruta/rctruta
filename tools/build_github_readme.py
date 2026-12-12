@@ -143,8 +143,8 @@ def build_upstream_section(upstream_items) -> str:
     )
 
 
-def build_projects_section(sections, featured_repos: set[str]) -> tuple[str, int, list[str]]:
-    """Project all rctruta/* code repositories grouped by domain."""
+def build_projects_section(sections) -> tuple[str, int, list[str]]:
+    """Project all rctruta/* repositories and experiment capsules grouped by domain."""
     ordered_sections = sorted(
         sections,
         key=lambda s: SECTION_ORDER.index(s.id) if s.id in SECTION_ORDER else 99,
@@ -157,20 +157,31 @@ def build_projects_section(sections, featured_repos: set[str]) -> tuple[str, int
         rows = []
         for item in sec.items:
             repo = own_repo_url(item)
-            if not repo:
-                continue
-            if repo in featured_repos:
-                continue
-            label = repo.split("/")[-1]
+            if repo:
+                label = repo.split("/")[-1]
+                href = repo
+            else:
+                sub = next(
+                    (
+                        link.url.rstrip("/")
+                        for link in (item.links or [])
+                        if link.url.startswith("https://github.com/rctruta/")
+                    ),
+                    None,
+                )
+                if not sub:
+                    continue
+                label = item.short_title
+                href = sub
             rows.append(
-                f"| [**{label}**]({repo}) | {blurb(item)} [→]({SITE}/work.html#{item.id}) |"
+                f"| [**{label}**]({href}) | {blurb(item)} [→]({SITE}/work.html#{item.id}) |"
             )
             shown += 1
             if not item.blurb:
                 bare.append(item.id)
         if rows:
             lines = "\n".join(rows)
-            project_blocks.append(f"#### {sec.title}\n\n| Repository | Summary |\n| :--- | :--- |\n{lines}")
+            project_blocks.append(f"#### {sec.title}\n\n| Project | Summary |\n| :--- | :--- |\n{lines}")
 
     return "\n\n".join(project_blocks), shown, bare
 
@@ -187,15 +198,12 @@ def main() -> int:
     if not featured_file.exists():
         raise FileNotFoundError(f"{featured_file} is missing; README cannot be built without it")
     featured_src = featured_file.read_text(encoding="utf-8")
-    m = re.search(r"featured-repos?:\s*([^\n]+)", featured_src)
-    raw_featured = re.sub(r"\s*-->\s*$", "", m.group(1)) if m else ""
-    featured_repos = {u.strip().rstrip("/") for u in raw_featured.split(",") if u.strip()}
     featured = re.sub(r"<!--.*?-->\n*", "", featured_src, flags=re.S).strip()
     featured = re.sub(r"\n+---\s*$", "", featured).strip()
 
     packages_block, num_packages = build_packages_section(sections)
     upstream_block = build_upstream_section(upstream)
-    projects_block, shown_repos, bare = build_projects_section(sections, featured_repos)
+    projects_block, shown_repos, bare = build_projects_section(sections)
 
     all_articles = load_articles(vocab)
     shown_articles = all_articles[:ARTICLES_SHOWN]

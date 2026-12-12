@@ -65,14 +65,15 @@ Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint ov
 
 #### Data Engineering
 
-| Repository | Summary |
+| Project | Summary |
 | :--- | :--- |
+| [**contribeross**](https://github.com/rctruta/contribeross) | Embedded Relate by Neo4j (.rl) graph engine for single-repo OSS preflight (PR collisions, dead-code workflows, hidden governance roles, security triage) and zero-CDN cross-repo contributor graph portfolios. [→](https://ramonactruta.com/work.html#contribeross) |
 | [**ashby-location-filter**](https://github.com/rctruta/ashby-location-filter) | Multi-company job search and canonical location filter for public Ashby job boards, powered by a zero-dependency Unicode CLDR (`Intl.DisplayNames`) normalizer and scope classifier (`global`, `country`, `region`, `metro`), daily GitHub Actions diff tracking, an npm package, and an MCP server. [→](https://ramonactruta.com/work.html#ashby-location-filter) |
 | [**rctruta.github.io**](https://github.com/rctruta/rctruta.github.io) | The repository powering this website is built as a data modeling project. [→](https://ramonactruta.com/work.html#site-infrastructure) |
 
 #### AI Security
 
-| Repository | Summary |
+| Project | Summary |
 | :--- | :--- |
 | [**ai-sec-gate**](https://github.com/rctruta/ai-sec-gate) | Zero-dependency security posture verifier, semantic crypto/auth analyzer, behavioral KDF test helper library (`ai_sec_gate.testing`), and active hook prover for repositories written with AI coding agents. [→](https://ramonactruta.com/work.html#ai-sec-gate) |
 | [**nodes26**](https://github.com/rctruta/nodes26) | Controlled, reproducible experiments trace a false claim from document to agent answer, then expose a failure in the agent's source-verification tools. [→](https://ramonactruta.com/work.html#nodes26) |
@@ -82,13 +83,15 @@ Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint ov
 
 #### Benchmarking
 
-| Repository | Summary |
+| Project | Summary |
 | :--- | :--- |
+| [**sql-benchmarks-dagster**](https://github.com/rctruta/sql-benchmarks-dagster) | Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint over its config, SQL, and every line of measurement-relevant Python. [→](https://ramonactruta.com/work.html#sqlbenchdag) |
+| [**Result Transport (ADBC)**](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/af6ba593) | On primitive columns the row path is level with Arrow; on jsonb at 10M rows it is 6.9× slower, because it builds a Python object per value. [→](https://ramonactruta.com/work.html#result-transport) |
 | [**lakehouse-semantics**](https://github.com/rctruta/lakehouse-semantics) | A suite of 23 correctness probes executed across DuckDB, DuckDB+Delta, PostgreSQL, and Databricks SQL. [→](https://ramonactruta.com/work.html#lakehouse-semantics) |
 
 #### AI Evaluation
 
-| Repository | Summary |
+| Project | Summary |
 | :--- | :--- |
 | [**harness-bench**](https://github.com/rctruta/harness-bench) | Parses an agent's tool surface, runs content-addressed study contracts against it, traces every turn and grades deterministically — 16 studies, 7 models, 110+ graded runs. [→](https://ramonactruta.com/work.html#harness-bench) |
 | [**malloy-publisher-agent-study**](https://github.com/rctruta/malloy-publisher-agent-study) | The Malloy Publisher ships agent skills alongside its MCP server. [→](https://ramonactruta.com/work.html#malloy-study) |
