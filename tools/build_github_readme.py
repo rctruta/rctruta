@@ -113,10 +113,7 @@ def build_packages_section(sections) -> tuple[str, int]:
         "### Published Packages\n\n"
         "| Package | Registries | Install | Security Posture |\n"
         "| :--- | :--- | :--- | :--- |\n"
-        f"{table}\n\n"
-        f"> **Interactive provenance graph:** [Explore all repos, PRs, and verified artifacts →]({SITE}/graph/) "
-        "(built with [`contribeross`](https://github.com/rctruta/contribeross) on "
-        "[Relate by Neo4j](https://github.com/relatedb/relate))."
+        f"{table}"
     ), len(pkg_entries)
 
 
@@ -221,7 +218,7 @@ def main() -> int:
     badges = " ".join([
         f"[![Portfolio](https://img.shields.io/badge/Portfolio-ramonactruta.com-0f5c63?style=flat-square)]({SITE})",
         f"[![Contribution Graph](https://img.shields.io/badge/Interactive_Graph-Relate_by_Neo4j-018bff?style=flat-square)]({SITE}/graph/)",
-        f"[![Writing](https://img.shields.io/badge/Substack-{len(all_articles)}_essays-ff6719?style=flat-square)]({A['substack']})",
+        f"[![Writing](https://img.shields.io/badge/Substack-ramonactruta-ff6719?style=flat-square)]({A['substack']})",
         f"[![LinkedIn](https://img.shields.io/badge/LinkedIn-ramonactruta-0a66c2?style=flat-square)]({A['linkedin']})",
         f"[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--4886--7777-a6ce39?style=flat-square)]({A['orcid']})",
     ])
