@@ -1,18 +1,25 @@
-<!-- The curated block at the top of README.md.
-     Everything else in that file is generated from the website's data by
-     tools/build_github_readme.py in rctruta.github.io. This part is written by
-     hand because it is a pitch, not a record — the numbers in it are capsule
-     findings registered in FACTS.yaml.
-     featured-repo: https://github.com/rctruta/sql-benchmarks-dagster -->
+<!-- The curated spotlight block for README.md.
+     Everything else in README.md is generated from rctruta.github.io/data by
+     tools/build_github_readme.py.
+     featured-repos: https://github.com/rctruta/contribeross, https://github.com/rctruta/sql-benchmarks-dagster -->
 
-#### sqlbenchdag — a reproducible SQL benchmarking laboratory
+### Featured
 
-[**sql-benchmarks-dagster**](https://github.com/rctruta/sql-benchmarks-dagster) · `pip install sqlbenchdag` · [MCP server in the official registry](https://mcpverzeichnis.com/en/server/io-github-rctruta-sqlbenchdag)
+#### `contribeross` — embedded OSS preflight & contributor provenance graph
 
-Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint over its config,
-SQL, and every line of measurement-relevant Python. Change the method, the ID changes.
-Cold-cache execution, hard row-count assertions, an integrity seal on every capsule — and
-OpenTimestamps proofs anchored to Bitcoin on the four published Quack capsules.
+[**contribeross**](https://github.com/rctruta/contribeross) · [Interactive Contribution Graph](https://ramonactruta.com/graph/) · [PyPI](https://pypi.org/project/contribeross/) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fcontribeross/versions/latest) · `uvx contribeross`
+
+Built on [Relate by Neo4j](https://github.com/relatedb/relate) (`relate-db`), `contribeross` stores a repository's PRs, hunk line ranges, issues, governance files, workflows, and security findings in a single portable `.rl` file — zero database server, zero Docker, zero external keys to query.
+
+- **Single-repo preflight:** detects colliding open PRs, dead-code scripts, hidden Committer/PMC roles, and actionable security findings (`14/17` scanner noise filtered out on Apache DataFusion) before writing code.
+- **Contributor provenance graphs:** exports batched GitHub GraphQL totals + verified PyPI/npm/MCP artifacts into a standalone zero-CDN SVG explorer — [live at ramonactruta.com/graph/](https://ramonactruta.com/graph/).
+- **Dual human + agent surface:** interactive Web UI, 13-tool read-only FastMCP server (`uvx contribeross mcp`), and prompt-injection-hardened Markdown handoff briefs.
+
+#### `sqlbenchdag` — reproducible SQL benchmarking laboratory
+
+[**sql-benchmarks-dagster**](https://github.com/rctruta/sql-benchmarks-dagster) · [PyPI](https://pypi.org/project/sqlbenchdag/) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fsqlbenchdag/versions/latest) · `uv add sqlbenchdag`
+
+Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint over its config, SQL, and every line of measurement-relevant Python. Cold-cache execution, hard row-count assertions, cryptographic integrity seals, and OpenTimestamps proofs anchored to Bitcoin on the four published Quack capsules.
 
 | Finding | Capsule |
 |---|---|
@@ -22,5 +29,3 @@ OpenTimestamps proofs anchored to Bitcoin on the four published Quack capsules.
 | Attach mode cannot execute multi-table joins at all; pushdown holds ~1.8× on a 3-way TPC-H join | [`b198363e`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/b198363e) |
 
 [Full published-capsule index →](https://github.com/rctruta/sql-benchmarks-dagster/blob/main/docs/published_capsules.md)
-
----
