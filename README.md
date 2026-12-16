@@ -8,13 +8,13 @@ Hi, I'm Ramona, an Independent Researcher, Solutions Architect and [Educator](ht
 
 ### Published Packages
 
-| Package | Registries | Install | Security Posture |
-| :--- | :--- | :--- | :--- |
-| [**contribeross**](https://github.com/rctruta/contribeross) | [PyPI](https://pypi.org/project/contribeross/) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=contribeross) | `uvx contribeross` | [![ai-sec-gate live security posture badge for contribeross](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/contribeross/badges/sec-posture.json)](https://github.com/rctruta/contribeross/actions/workflows/ci.yml) |
-| [**ashby-location-filter**](https://github.com/rctruta/ashby-location-filter) | [npm](https://www.npmjs.com/package/ashby-location-filter) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fashby-location-filter/versions/latest) | `npm install ashby-location-filter` | [![ai-sec-gate live security posture badge for ashby-location-filter](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/ashby-location-filter/badges/sec-posture.json)](https://github.com/rctruta/ashby-location-filter/actions/workflows/ci.yml) |
-| [**sqlbenchdag**](https://github.com/rctruta/sql-benchmarks-dagster) | [PyPI](https://pypi.org/project/sqlbenchdag/) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=sqlbenchdag) | `uv add sqlbenchdag` | [![ai-sec-gate live security posture badge for sqlbenchdag](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/sql-benchmarks-dagster/badges/sec-posture.json)](https://github.com/rctruta/sql-benchmarks-dagster/actions/workflows/test.yaml) |
-| [**ai-sec-gate**](https://github.com/rctruta/ai-sec-gate) | [PyPI](https://pypi.org/project/ai-sec-gate/) · [GitHub Marketplace](https://github.com/marketplace/actions/ai-sec-gate) | `uvx ai-sec-gate check .` | [![ai-sec-gate live security posture badge for ai-sec-gate](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/ai-sec-gate/badges/sec-posture.json)](https://github.com/rctruta/ai-sec-gate/actions/workflows/ci.yml) |
-| [**ai-agent-utils**](https://github.com/rctruta/ai-agent-utils) | [PyPI](https://pypi.org/project/ai-agent-utils/) | `uv tool install ai-agent-utils` | [![ai-sec-gate live security posture badge for ai-agent-utils](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/ai-agent-utils/badges/sec-posture.json)](https://github.com/rctruta/ai-agent-utils/actions/workflows/ci.yml) |
+| Package | Registries | Security Posture |
+| :--- | :--- | :--- |
+| [**sqlbenchdag**](https://github.com/rctruta/sql-benchmarks-dagster) | [PyPI](https://pypi.org/project/sqlbenchdag/) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=sqlbenchdag) | [![ai-sec-gate live security posture badge for sqlbenchdag](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/sql-benchmarks-dagster/badges/sec-posture.json)](https://github.com/rctruta/sql-benchmarks-dagster/actions/workflows/test.yaml) |
+| [**contribeross**](https://github.com/rctruta/contribeross) | [PyPI](https://pypi.org/project/contribeross/) · [GitHub Marketplace](https://github.com/marketplace/actions/contribeross) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=contribeross) | [![ai-sec-gate live security posture badge for contribeross](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/contribeross/badges/sec-posture.json)](https://github.com/rctruta/contribeross/actions/workflows/ci.yml) |
+| [**ai-agent-utils**](https://github.com/rctruta/ai-agent-utils) | [PyPI](https://pypi.org/project/ai-agent-utils/) | [![ai-sec-gate live security posture badge for ai-agent-utils](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/ai-agent-utils/badges/sec-posture.json)](https://github.com/rctruta/ai-agent-utils/actions/workflows/ci.yml) |
+| [**ai-sec-gate**](https://github.com/rctruta/ai-sec-gate) | [PyPI](https://pypi.org/project/ai-sec-gate/) · [GitHub Marketplace](https://github.com/marketplace/actions/ai-sec-gate) | [![ai-sec-gate live security posture badge for ai-sec-gate](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/ai-sec-gate/badges/sec-posture.json)](https://github.com/rctruta/ai-sec-gate/actions/workflows/ci.yml) |
+| [**ashby-location-filter**](https://github.com/rctruta/ashby-location-filter) | [npm](https://www.npmjs.com/package/ashby-location-filter) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fashby-location-filter/versions/latest) | [![ai-sec-gate live security posture badge for ashby-location-filter](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/ashby-location-filter/badges/sec-posture.json)](https://github.com/rctruta/ashby-location-filter/actions/workflows/ci.yml) |
 
 ---
 
@@ -51,11 +51,12 @@ Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint ov
 
 | Repository | PR | Change | Merged |
 | :--- | :--- | :--- | :--- |
+| `datafusion-contrib/datafusion-variant` | [#226](https://github.com/datafusion-contrib/datafusion-variant/pull/226) | Add JSONBench Parquet Variant writing benchmarks | 2026-12-16 |
 | `apache/datafusion` | [#28008](https://github.com/apache/datafusion/pull/28008) | fix(docs): parse CommonMark code fences in rustdoc_trim.py | 2026-12-09 |
 | `apache/datafusion` | [#27831](https://github.com/apache/datafusion/pull/27831) | fix: return Plan error instead of Internal error when no functions are registered | 2026-11-30 |
 | `apache/datafusion` | [#27674](https://github.com/apache/datafusion/pull/27674) | `suggest_valid_function` is non-deterministic and has no edit-distance threshold | 2026-11-28 |
 
-*Showing all 3 merged upstream PRs out of 12 tracked upstream contributions (3 open PRs, 6 upstream issues). [Full upstream log →](https://ramonactruta.com/work.html#upstream-issues)*
+*Showing all 4 merged upstream PRs out of 12 tracked upstream contributions (2 open PRs, 6 upstream issues). [Full upstream log →](https://ramonactruta.com/work.html#upstream-issues)*
 
 ---
 

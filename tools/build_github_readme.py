@@ -100,19 +100,33 @@ def build_packages_section(sections) -> tuple[str, int]:
             else:
                 badge_cell = "—"
             has_mcp = any(p.registry == "MCP Registry" for p in pkgs)
+            explicit_order = getattr(item, "package_order", None)
             pkg_entries.append((
-                0 if has_mcp else 1,
+                (0, explicit_order) if explicit_order is not None else (1, 0 if has_mcp else 1),
                 sec_idx,
                 item_idx,
-                f"| [**{display}**]({repo}) | {reg_links} | {install_cell} | {badge_cell} |",
+                display,
+                repo,
+                reg_links,
+                install_cmd,
+                badge_cell,
             ))
 
     pkg_entries.sort(key=lambda e: (e[0], e[1], e[2]))
-    table = "\n".join(e[3] for e in pkg_entries)
+    has_any_install = any(e[6] for e in pkg_entries)
+    if has_any_install:
+        rows = [
+            f"| [**{e[3]}**]({e[4]}) | {e[5]} | {f'`{e[6]}`' if e[6] else '—'} | {e[7]} |"
+            for e in pkg_entries
+        ]
+        header = "| Package | Registries | Install | Security Posture |\n| :--- | :--- | :--- | :--- |\n"
+    else:
+        rows = [f"| [**{e[3]}**]({e[4]}) | {e[5]} | {e[7]} |" for e in pkg_entries]
+        header = "| Package | Registries | Security Posture |\n| :--- | :--- | :--- |\n"
+    table = "\n".join(rows)
     return (
         "### Published Packages\n\n"
-        "| Package | Registries | Install | Security Posture |\n"
-        "| :--- | :--- | :--- | :--- |\n"
+        f"{header}"
         f"{table}"
     ), len(pkg_entries)
 
