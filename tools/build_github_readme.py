@@ -94,11 +94,6 @@ def build_packages_section(sections) -> tuple[str, int]:
             display = pkgs[0].name if pkgs[0].registry in ("PyPI", "npm") else item.short_title
             reg_links = " · ".join(f"[{p.registry}]({p.url})" for p in pkgs)
             install_cmd = next((p.install for p in pkgs if p.install), "")
-            install_cell = f"`{install_cmd}`" if install_cmd else "—"
-            if item.posture_badge:
-                badge_cell = f"[![{item.posture_badge.alt}]({item.posture_badge.img})]({item.posture_badge.url})"
-            else:
-                badge_cell = "—"
             has_mcp = any(p.registry == "MCP Registry" for p in pkgs)
             explicit_order = getattr(item, "package_order", None)
             pkg_entries.append((
@@ -109,20 +104,19 @@ def build_packages_section(sections) -> tuple[str, int]:
                 repo,
                 reg_links,
                 install_cmd,
-                badge_cell,
             ))
 
     pkg_entries.sort(key=lambda e: (e[0], e[1], e[2]))
     has_any_install = any(e[6] for e in pkg_entries)
     if has_any_install:
         rows = [
-            f"| [**{e[3]}**]({e[4]}) | {e[5]} | {f'`{e[6]}`' if e[6] else '—'} | {e[7]} |"
+            f"| [**{e[3]}**]({e[4]}) | {e[5]} | {f'`{e[6]}`' if e[6] else '—'} |"
             for e in pkg_entries
         ]
-        header = "| Package | Registries | Install | Security Posture |\n| :--- | :--- | :--- | :--- |\n"
+        header = "| Package | Registries | Install |\n| :--- | :--- | :--- |\n"
     else:
-        rows = [f"| [**{e[3]}**]({e[4]}) | {e[5]} | {e[7]} |" for e in pkg_entries]
-        header = "| Package | Registries | Security Posture |\n| :--- | :--- | :--- |\n"
+        rows = [f"| [**{e[3]}**]({e[4]}) | {e[5]} |" for e in pkg_entries]
+        header = "| Package | Registries |\n| :--- | :--- |\n"
     table = "\n".join(rows)
     return (
         "### Published Packages\n\n"
@@ -206,9 +200,12 @@ def main() -> int:
     bio_markdown = as_markdown(home.bio).strip()
 
     featured_file = ROOT / "FEATURED.md"
-    if not featured_file.exists():
-        raise FileNotFoundError(f"{featured_file} is missing; README cannot be built without it")
-    featured_src = featured_file.read_text(encoding="utf-8")
+    try:
+        featured_src = featured_file.read_text(encoding="utf-8")
+    except FileNotFoundError as exc:
+        raise FileNotFoundError(
+            f"{featured_file} is missing; README cannot be built without it"
+        ) from exc
     featured = re.sub(r"<!--.*?-->\n*", "", featured_src, flags=re.S).strip()
     featured = re.sub(r"\n+---\s*$", "", featured).strip()
 

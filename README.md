@@ -8,13 +8,13 @@ Hi, I'm Ramona, an Independent Researcher, Solutions Architect and [Educator](ht
 
 ### Published Packages
 
-| Package | Registries | Security Posture |
-| :--- | :--- | :--- |
-| [**sqlbenchdag**](https://github.com/rctruta/sql-benchmarks-dagster) | [PyPI](https://pypi.org/project/sqlbenchdag/) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=sqlbenchdag) | [![ai-sec-gate live security posture badge for sqlbenchdag](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/sql-benchmarks-dagster/badges/sec-posture.json)](https://github.com/rctruta/sql-benchmarks-dagster/actions/workflows/test.yaml) |
-| [**contribeross**](https://github.com/rctruta/contribeross) | [PyPI](https://pypi.org/project/contribeross/) · [GitHub Marketplace](https://github.com/marketplace/actions/contribeross) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=contribeross) | [![ai-sec-gate live security posture badge for contribeross](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/contribeross/badges/sec-posture.json)](https://github.com/rctruta/contribeross/actions/workflows/ci.yml) |
-| [**ai-agent-utils**](https://github.com/rctruta/ai-agent-utils) | [PyPI](https://pypi.org/project/ai-agent-utils/) | [![ai-sec-gate live security posture badge for ai-agent-utils](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/ai-agent-utils/badges/sec-posture.json)](https://github.com/rctruta/ai-agent-utils/actions/workflows/ci.yml) |
-| [**ai-sec-gate**](https://github.com/rctruta/ai-sec-gate) | [PyPI](https://pypi.org/project/ai-sec-gate/) · [GitHub Marketplace](https://github.com/marketplace/actions/ai-sec-gate) | [![ai-sec-gate live security posture badge for ai-sec-gate](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/ai-sec-gate/badges/sec-posture.json)](https://github.com/rctruta/ai-sec-gate/actions/workflows/ci.yml) |
-| [**ashby-location-filter**](https://github.com/rctruta/ashby-location-filter) | [npm](https://www.npmjs.com/package/ashby-location-filter) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fashby-location-filter/versions/latest) | [![ai-sec-gate live security posture badge for ashby-location-filter](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/rctruta/ashby-location-filter/badges/sec-posture.json)](https://github.com/rctruta/ashby-location-filter/actions/workflows/ci.yml) |
+| Package | Registries |
+| :--- | :--- |
+| [**sqlbenchdag**](https://github.com/rctruta/sql-benchmarks-dagster) | [PyPI](https://pypi.org/project/sqlbenchdag/) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=sqlbenchdag) |
+| [**contribeross**](https://github.com/rctruta/contribeross) | [PyPI](https://pypi.org/project/contribeross/) · [GitHub Marketplace](https://github.com/marketplace/actions/contribeross) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=contribeross) |
+| [**ai-agent-utils**](https://github.com/rctruta/ai-agent-utils) | [PyPI](https://pypi.org/project/ai-agent-utils/) |
+| [**ai-sec-gate**](https://github.com/rctruta/ai-sec-gate) | [PyPI](https://pypi.org/project/ai-sec-gate/) · [GitHub Marketplace](https://github.com/marketplace/actions/ai-sec-gate) |
+| [**ashby-location-filter**](https://github.com/rctruta/ashby-location-filter) | [npm](https://www.npmjs.com/package/ashby-location-filter) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fashby-location-filter/versions/latest) |
 
 ---
 
