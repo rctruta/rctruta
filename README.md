@@ -85,7 +85,9 @@ Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint ov
 
 | Project | Summary |
 | :--- | :--- |
-| [**sql-benchmarks-dagster**](https://github.com/rctruta/sql-benchmarks-dagster) | Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint over its config, SQL, and every line of measurement-relevant Python. [→](https://ramonactruta.com/work.html#sqlbenchdag) |
+| [**sql-benchmarks-dagster**](https://github.com/rctruta/sql-benchmarks-dagster) | Single-engine benchmark scripts compare one branch against another on the same engine; **sqlbenchdag** is a cross-engine, cross-format laboratory built to measure database engines, wire protocols, and storage layouts under verifiable conditions. [→](https://ramonactruta.com/work.html#sqlbenchdag) |
+| [**Parquet Variant Study**](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/014fb8f6) | 18-cell write and cross-engine read matrices over 1M Bluesky Variant rows: DataFusion speeds up 2.2×–4.1× with shredding, DuckDB 2.0 leads in native storage until COUNT(DISTINCT) breaks pushdown, and upstream PR #226 landed the JSONBench writer benchmark. [→](https://ramonactruta.com/work.html#parquet-variant-study) |
+| [**Quack Protocol Study**](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/902d1277) | Pushdown holds a bounded ~2× overhead and beats PostgreSQL 4.4×–13.2× on analytical aggregations; attach mode degrades from 2.6× to 9.5× with scan size. [→](https://ramonactruta.com/work.html#quack-study) |
 | [**Result Transport (ADBC)**](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/af6ba593) | On primitive columns the row path is level with Arrow; on jsonb at 10M rows it is 6.9× slower, because it builds a Python object per value. [→](https://ramonactruta.com/work.html#result-transport) |
 | [**lakehouse-semantics**](https://github.com/rctruta/lakehouse-semantics) | A suite of 23 correctness probes executed across DuckDB, DuckDB+Delta, PostgreSQL, and Databricks SQL. [→](https://ramonactruta.com/work.html#lakehouse-semantics) |
 
