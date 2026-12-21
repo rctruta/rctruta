@@ -57,7 +57,7 @@ Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint ov
 | `apache/datafusion` | [#27831](https://github.com/apache/datafusion/pull/27831) | fix: return Plan error instead of Internal error when no functions are registered | 2026-11-30 |
 | `apache/datafusion` | [#27674](https://github.com/apache/datafusion/pull/27674) | `suggest_valid_function` is non-deterministic and has no edit-distance threshold | 2026-11-28 |
 
-*Showing all 5 merged upstream PRs out of 13 tracked upstream contributions (2 open PRs, 6 upstream issues). [Full upstream log →](https://ramonactruta.com/work.html#upstream-issues)*
+*Showing all 5 merged upstream PRs out of 15 tracked upstream contributions (4 open PRs, 6 upstream issues). [Full upstream log →](https://ramonactruta.com/work.html#upstream-issues)*
 
 ---
 
