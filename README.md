@@ -55,10 +55,11 @@ Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint ov
 | `datafusion-contrib/datafusion-variant` | [#233](https://github.com/datafusion-contrib/datafusion-variant/pull/233) | test: support SLT_COMPLETE=1 to update sqllogictest outputs in place | 2026-12-17 |
 | `datafusion-contrib/datafusion-variant` | [#226](https://github.com/datafusion-contrib/datafusion-variant/pull/226) | Add JSONBench Parquet Variant writing benchmarks | 2026-12-16 |
 | `apache/datafusion` | [#28008](https://github.com/apache/datafusion/pull/28008) | fix(docs): parse CommonMark code fences in rustdoc_trim.py | 2026-12-09 |
+| `apache/datafusion` | [#27842](https://github.com/apache/datafusion/pull/27842) | fix: report invalid input string on 1-arg to_date parse failure | 2026-12-24 |
 | `apache/datafusion` | [#27831](https://github.com/apache/datafusion/pull/27831) | fix: return Plan error instead of Internal error when no functions are registered | 2026-11-30 |
 | `apache/datafusion` | [#27674](https://github.com/apache/datafusion/pull/27674) | `suggest_valid_function` is non-deterministic and has no edit-distance threshold | 2026-11-28 |
 
-*Showing all 6 merged upstream PRs out of 16 tracked upstream contributions (4 open PRs, 6 upstream issues). [Full upstream log →](https://ramonactruta.com/work.html#upstream-issues)*
+*Showing all 7 merged upstream PRs out of 16 tracked upstream contributions (3 open PRs, 6 upstream issues). [Full upstream log →](https://ramonactruta.com/work.html#upstream-issues)*
 
 ---
 
