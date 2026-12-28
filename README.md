@@ -1,8 +1,19 @@
 ## Ramona C. Truta
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-ramonactruta.com-0f5c63?style=flat-square)](https://ramonactruta.com) [![Contribution Graph](https://img.shields.io/badge/Interactive_Graph-Relate_by_Neo4j-018bff?style=flat-square)](https://ramonactruta.com/graph/) [![Writing](https://img.shields.io/badge/Substack-ramonactruta-ff6719?style=flat-square)](https://ramonactruta.substack.com) [![LinkedIn](https://img.shields.io/badge/LinkedIn-ramonactruta-0a66c2?style=flat-square)](https://linkedin.com/in/ramonactruta) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--4886--7777-a6ce39?style=flat-square)](https://orcid.org/0009-0008-4886-7777)
+[![Portfolio](https://img.shields.io/badge/Portfolio-ramonactruta.com-0f5c63?style=flat-square)](https://ramonactruta.com) [![Empirical Studies](https://img.shields.io/badge/Empirical_Studies-Interactive-1c5d99?style=flat-square)](https://ramonactruta.com/studies.html) [![Contribution Graph](https://img.shields.io/badge/Interactive_Graph-Relate_by_Neo4j-018bff?style=flat-square)](https://ramonactruta.com/graph/) [![Writing](https://img.shields.io/badge/Substack-ramonactruta-ff6719?style=flat-square)](https://ramonactruta.substack.com) [![LinkedIn](https://img.shields.io/badge/LinkedIn-ramonactruta-0a66c2?style=flat-square)](https://linkedin.com/in/ramonactruta) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--4886--7777-a6ce39?style=flat-square)](https://orcid.org/0009-0008-4886-7777)
 
 Hi, I'm Ramona, an Independent Researcher, Solutions Architect and [Educator](https://ramonactruta.com/teaching.html). I bring over 20 years of rigorous [database engineering](https://ramonactruta.com/work.html#data-engineering) experience to the world of AI; my current focus is on [System Integrity](https://ramonactruta.com/work.html)—applying the strict determinism of data engineering to the probabilistic nature of [AI Agents](https://ramonactruta.com/work.html#agent-evaluation). More to the point, I build [instruments that measure](https://ramonactruta.com/work.html#benchmarking) whether database and AI agents do, and then [publish the experiment alongside the result](https://ramonactruta.com/studies.html). In that way, you can [reproduce it](https://github.com/rctruta/sql-benchmarks-dagster) or show me where I'm wrong. This site is built the same way: generated from structured data, with checks that stop the build on invalid records, unknown taxonomy references, or broken local links and anchors.
+
+---
+
+### Interactive Empirical Studies
+
+| Study | Instrument | Observed Result | Sealed Capsules |
+| :--- | :--- | :--- | :--- |
+| [**Study 02 — Measuring Parquet Variant across DataFusion and DuckDB**](https://ramonactruta.com/studies/parquet-variant/) | `sqlbenchdag` | DataFusion (dfv) speeds up 1.6×–4.1× over shared shredded Parquet; DuckDB 2.0 native storage wins Q1 and Q3–Q6 in 17.0 ms–39.8 ms after a 23.9 s ingest; 6-field sparse zstd(3) writes finish faster and smaller than 5-field envelope (1.673 s / 109.1 MiB vs. 2.164 s / 114.9 MiB). | 6 SHA-256 |
+| [**Study 01 — Measuring Quack — DuckDB's client-server protocol against PostgreSQL**](https://ramonactruta.com/studies/quack-protocol/) | `sqlbenchdag` | Pushdown beats PostgreSQL 4.4× at 100K rows and 13.2× at 10M rows (155.0 ms vs. 2.05 s) while holding a flat ~1.9× factor vs. in-process DuckDB; attach degrades 2.6× → 9.5× across 100K → 10M rows. | 4 SHA-256 + OTS |
+
+*Compiled deterministically from sealed CSV capsules (zero hand-typed numbers). [Browse all 2 interactive studies →](https://ramonactruta.com/studies.html)*
 
 ---
 
@@ -22,28 +33,27 @@ Hi, I'm Ramona, an Independent Researcher, Solutions Architect and [Educator](ht
 
 #### `contribeross` — embedded OSS preflight & contributor provenance graph
 
-[**contribeross**](https://github.com/rctruta/contribeross) · [Interactive Contribution Graph](https://ramonactruta.com/graph/) · [PyPI](https://pypi.org/project/contribeross/) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fcontribeross/versions/latest) · `uvx contribeross`
+[**contribeross**](https://github.com/rctruta/contribeross) · [Interactive Contribution Graph](https://ramonactruta.com/graph/) · [PyPI](https://pypi.org/project/contribeross/) · [GitHub Marketplace](https://github.com/marketplace/actions/contribeross) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fcontribeross/versions/latest) · `uvx contribeross`
 
-Built on [Relate by Neo4j](https://github.com/relatedb/relate) (`relate-db`), `contribeross` stores a repository's PRs, hunk line ranges, issues, governance files, workflows, and security findings in a single portable `.rl` file — zero database server, zero Docker, zero external keys to query.
+Built on [Relate by Neo4j](https://github.com/relatedb/relate) (`relate-db`), `contribeross` stores a repository's PRs, hunk line ranges, issues, governance files, workflows, AST imports, cross-repo timeline refs, and security findings in a single portable `.rl` file — zero database server, zero Docker, zero external keys to query.
 
-- **Single-repo preflight:** detects colliding open PRs, dead-code scripts, hidden Committer/PMC roles, and actionable security findings (`14/17` scanner noise filtered out on Apache DataFusion) before writing code.
+- **Single-repo preflight & DAG audit:** detects colliding open PRs, dead-code scripts, circular imports, hidden Committer/PMC roles, cross-repo references, and actionable security findings before branching.
 - **Contributor provenance graphs:** exports batched GitHub GraphQL totals + verified PyPI/npm/MCP artifacts into a standalone zero-CDN SVG explorer — [live at ramonactruta.com/graph/](https://ramonactruta.com/graph/).
-- **Dual human + agent surface:** interactive Web UI, 13-tool read-only FastMCP server (`uvx contribeross mcp`), and prompt-injection-hardened Markdown handoff briefs.
+- **Human, CI & agent surfaces:** GitHub Marketplace composite action, interactive Web UI, 14-tool read-only FastMCP server (`uvx contribeross mcp`), and prompt-injection-hardened Markdown handoff briefs.
 
 #### `sqlbenchdag` — reproducible SQL benchmarking laboratory
 
-[**sql-benchmarks-dagster**](https://github.com/rctruta/sql-benchmarks-dagster) · [PyPI](https://pypi.org/project/sqlbenchdag/) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fsqlbenchdag/versions/latest) · `uv add sqlbenchdag`
+[**sql-benchmarks-dagster**](https://github.com/rctruta/sql-benchmarks-dagster) · [Interactive Studies](https://ramonactruta.com/studies.html) · [PyPI](https://pypi.org/project/sqlbenchdag/) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fsqlbenchdag/versions/latest) · `uvx sqlbenchdag verify`
 
-Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint over its config, SQL, and every line of measurement-relevant Python. Cold-cache execution, hard row-count assertions, cryptographic integrity seals, and OpenTimestamps proofs anchored to Bitcoin on the four published Quack capsules.
+Cross-engine, cross-format Dagster laboratory where every experiment is a capsule addressed by an 8-character SHA-256 fingerprint over its config, normalized SQL, and measurement AST — paired with a Host Quietness Gate, ABBA interleaved runs, loopback HTTP/S3 range-read proxy, offline verification (`uvx sqlbenchdag verify`), and a 16-tool MCP server.
 
-| Finding | Capsule |
-|---|---|
-| DuckDB-over-Quack (pushdown) beats PostgreSQL at every scale past the noise floor — 4.4× @100K, 6.1× @1M, 13.2× @10M rows | [`902d1277`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/902d1277) |
-| Attach-mode overhead grows with scan size (2.6× @100K → 9.5× @10M); pushdown stays flat at ~2× | [`b8e2bfaf`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/b8e2bfaf) |
-| That flat ~2× residual is reduced server-side parallelism, not protocol transport | [`25b0e134`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/25b0e134) |
-| Attach mode cannot execute multi-table joins at all; pushdown holds ~1.8× on a 3-way TPC-H join | [`b198363e`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/b198363e) |
+| Study | Headline Finding | Sealed Evidence |
+| :--- | :--- | :--- |
+| [**Study 02: Parquet Variant**](https://ramonactruta.com/studies/parquet-variant/) | DataFusion (`dfv`) speeds up **1.6×–4.1×** over shared shredded Parquet while DuckDB 2.0 external Parquet sees **0×**; native `.duckdb` wins Q1/Q3–Q6 until mixed `COUNT(DISTINCT)` hits a 200–300× cliff | [`014fb8f6`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/014fb8f6) · [`75e5b5b8`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/75e5b5b8) |
+| [**Study 02: Write Frontier & RG Cliff**](https://ramonactruta.com/studies/parquet-variant/#write-frontier) | 6-field sparse + `zstd(3)` + `rg256k` beats 5-field envelope on speed & size (`1.673 s` / `109.1 MiB` vs. `2.164 s` / `114.9 MiB`, backing merged [`datafusion-variant#226`](https://github.com/datafusion-contrib/datafusion-variant/pull/226)); 1M-row RGs cost **3.0×–4.7×** on 8 cores | [`5dd448c0`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/5dd448c0) · [`d60c474a`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/d60c474a) |
+| [**Study 01: Quack Protocol**](https://ramonactruta.com/studies/quack-protocol/) | DuckDB-over-Quack pushdown beats PostgreSQL **4.4× @100K → 13.2× @10M** with a flat ~2× residual traced to server thread cap; attach mode degrades **2.6× → 9.5×** (4 OTS-anchored capsules) | [`902d1277`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/902d1277) · [`b8e2bfaf`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/b8e2bfaf) · [`25b0e134`](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/25b0e134) |
 
-[Full published-capsule index →](https://github.com/rctruta/sql-benchmarks-dagster/blob/main/docs/published_capsules.md)
+[All interactive studies →](https://ramonactruta.com/studies.html) · [Full published-capsule index →](https://github.com/rctruta/sql-benchmarks-dagster/blob/main/docs/published_capsules.md)
 
 ---
 
@@ -88,8 +98,8 @@ Every experiment is a capsule addressed by an 8-character SHA-256 fingerprint ov
 | Project | Summary |
 | :--- | :--- |
 | [**sql-benchmarks-dagster**](https://github.com/rctruta/sql-benchmarks-dagster) | Single-engine benchmark scripts compare one branch against another on the same engine; **sqlbenchdag** is a cross-engine, cross-format laboratory built to measure database engines, wire protocols, and storage layouts under verifiable conditions. [→](https://ramonactruta.com/work.html#sqlbenchdag) |
-| [**Parquet Variant Study**](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/014fb8f6) | 18-cell write and cross-engine read matrices over 1M Bluesky Variant rows: DataFusion speeds up 2.2×–4.1× with shredding, DuckDB 2.0 leads in native storage until COUNT(DISTINCT) breaks pushdown, and upstream PR #226 landed the JSONBench writer benchmark. [→](https://ramonactruta.com/work.html#parquet-variant-study) |
-| [**Quack Protocol Study**](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/902d1277) | Pushdown holds a bounded ~2× overhead and beats PostgreSQL 4.4×–13.2× on analytical aggregations; attach mode degrades from 2.6× to 9.5× with scan size. [→](https://ramonactruta.com/work.html#quack-study) |
+| [**Parquet Variant Study**](https://ramonactruta.com/studies/parquet-variant/) | 18-cell write and cross-engine read matrices over 1M Bluesky Variant rows: DataFusion speeds up 2.2×–4.1× with shredding, DuckDB 2.0 leads in native storage until COUNT(DISTINCT) breaks pushdown, and upstream PR #226 landed the JSONBench writer benchmark. [→](https://ramonactruta.com/studies/parquet-variant/) |
+| [**Quack Protocol Study**](https://ramonactruta.com/studies/quack-protocol/) | Pushdown holds a bounded ~2× overhead and beats PostgreSQL 4.4×–13.2× on analytical aggregations; attach mode degrades from 2.6× to 9.5× with scan size. [→](https://ramonactruta.com/studies/quack-protocol/) |
 | [**Result Transport (ADBC)**](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/af6ba593) | On primitive columns the row path is level with Arrow; on jsonb at 10M rows it is 6.9× slower, because it builds a Python object per value. [→](https://ramonactruta.com/work.html#result-transport) |
 | [**lakehouse-semantics**](https://github.com/rctruta/lakehouse-semantics) | A suite of 23 correctness probes executed across DuckDB, DuckDB+Delta, PostgreSQL, and Databricks SQL. [→](https://ramonactruta.com/work.html#lakehouse-semantics) |
 

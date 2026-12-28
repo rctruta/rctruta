@@ -14,6 +14,7 @@ import os
 import pathlib
 import re
 import sys
+from urllib.parse import urlparse
 
 SITE_ROOT = pathlib.Path(
     os.environ.get(
@@ -68,9 +69,62 @@ def own_repo_url(item) -> str | None:
 
 def any_github_url(item) -> str | None:
     for link in item.links or []:
-        if "github.com/" in link.url:
+        parsed = urlparse(link.url)
+        if parsed.scheme == "https" and (parsed.hostname or "").lower() == "github.com":
             return link.url.rstrip("/")
     return None
+
+
+def build_studies_section() -> tuple[str, int, dict[str, str]]:
+    """Project declarative interactive empirical studies from rctruta.github.io/data/studies/*.yaml."""
+    if not (SITE_ROOT / "data" / "studies").is_dir():
+        return "", 0, {}
+    try:
+        from build_studies import (
+            STUDIES_DIR,
+            _compute_metrics,
+            _interp,
+            _load_capsule_rows,
+            _safe_under,
+            load_and_validate_study_specs,
+        )
+    except ImportError:
+        return "", 0, {}
+
+    specs = load_and_validate_study_specs()
+    rows = []
+    url_by_work_id: dict[str, str] = {}
+    for spec in specs:
+        slug = spec["slug"]
+        study_url = f"{SITE}/studies/{slug}/"
+        url_by_work_id[spec["work_id"]] = study_url
+        data_dir = STUDIES_DIR / slug / "data"
+        capsule_rows = {
+            cap["id"]: _load_capsule_rows(_safe_under(data_dir, cap["csv"]))
+            for cap in spec["capsules"]
+        }
+        metrics = _compute_metrics(spec, capsule_rows)
+        src_label = f"data/studies/{slug}.yaml"
+        title = _interp(spec["title"], metrics, src_label)
+        observed = _interp(spec["claim_summary"]["observed"], metrics, src_label)
+        n_caps = len(spec["capsules"])
+        has_ots = any(cap.get("ots") for cap in spec["capsules"])
+        seal_label = f"{n_caps} SHA-256 + OTS" if has_ots else f"{n_caps} SHA-256"
+        num_label = f"{spec['number']:02d}"
+        rows.append(
+            f"| [**Study {num_label} — {title}**]({study_url}) | `{spec['package']}` | {observed} | {seal_label} |"
+        )
+
+    table = "\n".join(rows)
+    section = (
+        "### Interactive Empirical Studies\n\n"
+        "| Study | Instrument | Observed Result | Sealed Capsules |\n"
+        "| :--- | :--- | :--- | :--- |\n"
+        f"{table}\n\n"
+        f"*Compiled deterministically from sealed CSV capsules (zero hand-typed numbers). "
+        f"[Browse all {len(specs)} interactive studies →]({SITE}/studies.html)*"
+    )
+    return section, len(specs), url_by_work_id
 
 
 def when(d: str) -> str:
@@ -148,8 +202,12 @@ def build_upstream_section(upstream_items) -> str:
     )
 
 
-def build_projects_section(sections) -> tuple[str, int, list[str]]:
+def build_projects_section(
+    sections,
+    study_url_by_work_id: dict[str, str] | None = None,
+) -> tuple[str, int, list[str]]:
     """Project all rctruta/* repositories and experiment capsules grouped by domain."""
+    study_map = study_url_by_work_id or {}
     ordered_sections = sorted(
         sections,
         key=lambda s: SECTION_ORDER.index(s.id) if s.id in SECTION_ORDER else 99,
@@ -161,10 +219,14 @@ def build_projects_section(sections) -> tuple[str, int, list[str]]:
     for sec in ordered_sections:
         rows = []
         for item in sec.items:
+            study_url = study_map.get(item.id)
             repo = own_repo_url(item)
             if repo:
                 label = repo.split("/")[-1]
                 href = repo
+            elif study_url:
+                label = item.short_title
+                href = study_url
             else:
                 sub = next(
                     (
@@ -178,8 +240,9 @@ def build_projects_section(sections) -> tuple[str, int, list[str]]:
                     continue
                 label = item.short_title
                 href = sub
+            detail_href = study_url or f"{SITE}/work.html#{item.id}"
             rows.append(
-                f"| [**{label}**]({href}) | {blurb(item)} [→]({SITE}/work.html#{item.id}) |"
+                f"| [**{label}**]({href}) | {blurb(item)} [→]({detail_href}) |"
             )
             shown += 1
             if not item.blurb:
@@ -209,9 +272,10 @@ def main() -> int:
     featured = re.sub(r"<!--.*?-->\n*", "", featured_src, flags=re.S).strip()
     featured = re.sub(r"\n+---\s*$", "", featured).strip()
 
+    studies_block, num_studies, study_url_by_work_id = build_studies_section()
     packages_block, num_packages = build_packages_section(sections)
     upstream_block = build_upstream_section(upstream)
-    projects_block, shown_repos, bare = build_projects_section(sections)
+    projects_block, shown_repos, bare = build_projects_section(sections, study_url_by_work_id)
 
     all_articles = load_articles(vocab)
     shown_articles = all_articles[:ARTICLES_SHOWN]
@@ -228,18 +292,21 @@ def main() -> int:
 
     badges = " ".join([
         f"[![Portfolio](https://img.shields.io/badge/Portfolio-ramonactruta.com-0f5c63?style=flat-square)]({SITE})",
+        f"[![Empirical Studies](https://img.shields.io/badge/Empirical_Studies-Interactive-1c5d99?style=flat-square)]({SITE}/studies.html)",
         f"[![Contribution Graph](https://img.shields.io/badge/Interactive_Graph-Relate_by_Neo4j-018bff?style=flat-square)]({SITE}/graph/)",
         f"[![Writing](https://img.shields.io/badge/Substack-ramonactruta-ff6719?style=flat-square)]({A['substack']})",
         f"[![LinkedIn](https://img.shields.io/badge/LinkedIn-ramonactruta-0a66c2?style=flat-square)]({A['linkedin']})",
         f"[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--4886--7777-a6ce39?style=flat-square)]({A['orcid']})",
     ])
 
+    studies_section = f"\n---\n\n{studies_block}\n" if studies_block else ""
+
     doc = f"""## {A['name']}
 
 {badges}
 
 {bio_markdown}
-
+{studies_section}
 ---
 
 {packages_block}
@@ -282,9 +349,9 @@ def main() -> int:
 
     OUT.write_text(doc, encoding="utf-8")
     print(
-        f"{OUT}: {num_packages} published packages, {shown_repos} domain repos, "
-        f"{len(upstream)} upstream items, {len(shown_articles)}/{len(all_articles)} articles, "
-        f"{len(shown_talks)}/{len(all_talks)} talks."
+        f"{OUT}: {num_studies} interactive studies, {num_packages} published packages, "
+        f"{shown_repos} domain repos, {len(upstream)} upstream items, "
+        f"{len(shown_articles)}/{len(all_articles)} articles, {len(shown_talks)}/{len(all_talks)} talks."
     )
     if bare:
         print("  no blurb, using first sentence: " + ", ".join(bare))
