@@ -10,10 +10,11 @@ Hi, I'm Ramona, an Independent Researcher, Solutions Architect and [Educator](ht
 
 | Study | Instrument | Observed Result | Sealed Capsules |
 | :--- | :--- | :--- | :--- |
+| [**Study 01 — contribeross — Interactive Field Manual (v0.3.9)**](https://ramonactruta.com/studies/contribeross-manual/) | `contribeross` | Modeling issues, PRs, diff hunks, workflows, AST imports, git co-changes, and governance files inside one portable Relate (.rl) file answers preflight collision checks in 9.3 ms, Tarjan SCC cycle audits in 0.5 ms, and issue-author batch queries in 1.6 ms across CLI, Web UI, CI, and 14 read-only FastMCP tools. | 2 SHA-256 |
 | [**Study 02 — Measuring Parquet Variant across DataFusion and DuckDB**](https://ramonactruta.com/studies/parquet-variant/) | `sqlbenchdag` | DataFusion (dfv) speeds up 1.6×–4.1× over shared shredded Parquet; DuckDB 2.0 native storage wins Q1 and Q3–Q6 in 17.0 ms–39.8 ms after a 23.9 s ingest; 6-field sparse zstd(3) writes finish faster and smaller than 5-field envelope (1.673 s / 109.1 MiB vs. 2.164 s / 114.9 MiB). | 6 SHA-256 |
 | [**Study 01 — Measuring Quack — DuckDB's client-server protocol against PostgreSQL**](https://ramonactruta.com/studies/quack-protocol/) | `sqlbenchdag` | Pushdown beats PostgreSQL 4.4× at 100K rows and 13.2× at 10M rows (155.0 ms vs. 2.05 s) while holding a flat ~1.9× factor vs. in-process DuckDB; attach degrades 2.6× → 9.5× across 100K → 10M rows. | 4 SHA-256 + OTS |
 
-*Compiled deterministically from sealed CSV capsules (zero hand-typed numbers). [Browse all 2 interactive studies →](https://ramonactruta.com/studies.html)*
+*Compiled deterministically from sealed CSV capsules (zero hand-typed numbers). [Browse all 3 interactive studies →](https://ramonactruta.com/studies.html)*
 
 ---
 
@@ -79,7 +80,7 @@ Cross-engine, cross-format Dagster laboratory where every experiment is a capsul
 
 | Project | Summary |
 | :--- | :--- |
-| [**contribeross**](https://github.com/rctruta/contribeross) | Embedded Relate by Neo4j (.rl) graph engine for single-repo OSS preflight (PR collisions, dead-code workflows, hidden governance roles, security triage) and zero-CDN cross-repo contributor graph portfolios. [→](https://ramonactruta.com/work.html#contribeross) |
+| [**contribeross**](https://github.com/rctruta/contribeross) | Embedded Relate by Neo4j (.rl) graph engine for single-repo OSS preflight (PR collisions, dead-code workflows, hidden governance roles, security triage) and zero-CDN cross-repo contributor graph portfolios. [→](https://ramonactruta.com/studies/contribeross-manual/) |
 | [**ashby-location-filter**](https://github.com/rctruta/ashby-location-filter) | Multi-company job search and canonical location filter for public Ashby job boards, powered by a zero-dependency Unicode CLDR (`Intl.DisplayNames`) normalizer and scope classifier (`global`, `country`, `region`, `metro`), daily GitHub Actions diff tracking, an npm package, and an MCP server. [→](https://ramonactruta.com/work.html#ashby-location-filter) |
 | [**rctruta.github.io**](https://github.com/rctruta/rctruta.github.io) | The repository powering this website is built as a data modeling project. [→](https://ramonactruta.com/work.html#site-infrastructure) |
 
