@@ -10,6 +10,7 @@ and speaking are all derived directly from rctruta.github.io/data/.
 """
 from __future__ import annotations
 
+import json
 import os
 import pathlib
 import re
@@ -103,16 +104,25 @@ def build_studies_section() -> tuple[str, int, dict[str, str]]:
             cap["id"]: _load_capsule_rows(_safe_under(data_dir, cap["csv"]))
             for cap in spec["capsules"]
         }
-        metrics = _compute_metrics(spec, capsule_rows)
+        capsule_meta = {
+            cap["id"]: json.loads(_safe_under(data_dir, cap["metadata"]).read_text(encoding="utf-8"))
+            for cap in spec["capsules"]
+        }
+        metrics = _compute_metrics(spec, capsule_rows, capsule_meta)
         src_label = f"data/studies/{slug}.yaml"
         title = _interp(spec["title"], metrics, src_label)
-        observed = _interp(spec["claim_summary"]["observed"], metrics, src_label)
+        raw_obs = spec["claim_summary"]["observed"]
+        if isinstance(raw_obs, list):
+            observed = " · ".join(_interp(item, metrics, src_label) for item in raw_obs)
+        else:
+            observed = _interp(raw_obs, metrics, src_label)
         n_caps = len(spec["capsules"])
         has_ots = any(cap.get("ots") for cap in spec["capsules"])
         seal_label = f"{n_caps} SHA-256 + OTS" if has_ots else f"{n_caps} SHA-256"
         num_label = f"{spec['number']:02d}"
+        kind_label = "Manual" if spec.get("kind") == "manual" else "Study"
         rows.append(
-            f"| [**Study {num_label} — {title}**]({study_url}) | `{spec['package']}` | {observed} | {seal_label} |"
+            f"| [**{kind_label} {num_label} — {title}**]({study_url}) | `{spec['package']}` | {observed} | {seal_label} |"
         )
 
     table = "\n".join(rows)
