@@ -29,6 +29,7 @@ Hi, I'm Ramona, an Independent Researcher, Solutions Architect and [Educator](ht
 | [**ai-agent-utils**](https://github.com/rctruta/ai-agent-utils) | [PyPI](https://pypi.org/project/ai-agent-utils/) |
 | [**ai-sec-gate**](https://github.com/rctruta/ai-sec-gate) | [PyPI](https://pypi.org/project/ai-sec-gate/) · [GitHub Marketplace](https://github.com/marketplace/actions/ai-sec-gate) |
 | [**ashby-location-filter**](https://github.com/rctruta/ashby-location-filter) | [npm](https://www.npmjs.com/package/ashby-location-filter) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.rctruta%2Fashby-location-filter/versions/latest) |
+| [**benchplot**](https://github.com/rctruta/benchplot) | [PyPI](https://pypi.org/project/benchplot/) |
 
 ---
 
@@ -105,6 +106,7 @@ Cross-engine, cross-format Dagster laboratory where every experiment is a capsul
 | [**Bluesky 16M Row-Group Scaling**](https://ramonactruta.com/studies/bluesky-row-group-scaling/) | 1,008 cold ABBA runs (all 7 queries, Q1–Q7) on AWS EC2 c7gd.2xlarge (04495d5c): scaling real Bluesky Parquet Variant from 1M to 16M rows turns rg1m from a 4.82× S3 cliff into a 16M S3 winner, while 336 verbatim EXPLAIN ANALYZE plans prove typed Variant scans 99.93% of the 1.63 GiB file on every query. [→](https://ramonactruta.com/studies/bluesky-row-group-scaling/) |
 | [**Parquet Variant Study**](https://ramonactruta.com/studies/parquet-variant/) | 18-cell write and cross-engine read matrices over 1M Bluesky Variant rows: DataFusion speeds up 2.2×–4.1× with shredding, DuckDB 2.0 leads in native storage until COUNT(DISTINCT) breaks pushdown, and upstream PR #226 landed the JSONBench writer benchmark. [→](https://ramonactruta.com/studies/parquet-variant/) |
 | [**Quack Protocol Study**](https://ramonactruta.com/studies/quack-protocol/) | Pushdown holds a bounded ~2× overhead and beats PostgreSQL 4.4×–13.2× on analytical aggregations; attach mode degrades from 2.6× to 9.5× with scan size. [→](https://ramonactruta.com/studies/quack-protocol/) |
+| [**benchplot**](https://github.com/rctruta/benchplot) | A zero-dependency Shadow-DOM bench-plot Web Component and Python package (PyPI) for slicing, plotting, permalink-sharing, and exporting provenance-tagged SVG/CSV charts from multidimensional benchmark cubes. [→](https://ramonactruta.com/work.html#benchplot) |
 | [**Result Transport (ADBC)**](https://github.com/rctruta/sql-benchmarks-dagster/tree/main/sql_benchmarks/experiments/results/af6ba593) | On primitive columns the row path is level with Arrow; on jsonb at 10M rows it is 6.9× slower, because it builds a Python object per value. [→](https://ramonactruta.com/work.html#result-transport) |
 | [**lakehouse-semantics**](https://github.com/rctruta/lakehouse-semantics) | A suite of 23 correctness probes executed across DuckDB, DuckDB+Delta, PostgreSQL, and Databricks SQL. [→](https://ramonactruta.com/work.html#lakehouse-semantics) |
 
